@@ -64,9 +64,18 @@ models:
     columns:
       - name: outc_cod
         description: "Code de l'issue (clé)."
-        tests: [unique, not_null]
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['DE', 'LT', 'HO', 'DS', 'CA', 'RI', 'OT']
+              config:
+                severity: warn
       - name: outcome_label
         description: "Libellé lisible du code."
+        tests:
+          - not_null
 
   - name: dim_date
     description: "Dimension temps générée : une ligne par jour."

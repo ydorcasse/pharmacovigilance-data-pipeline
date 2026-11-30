@@ -58,8 +58,15 @@ pip install -r requirements.txt
 
 ### 3. Récupérer la donnée bronze
 
+Récupère les 4 trimestres versionnés par DVC (2025 Q3 → 2026 Q2)
 ```bash
 dvc pull
+```
+Décompresse CHAQUE trimestre (dbt lit tous les dossiers faers_ascii_*)
+```bash
+python -m src.ingestion.unzip_faers --year 2025 --quarter 3
+python -m src.ingestion.unzip_faers --year 2025 --quarter 4
+python -m src.ingestion.unzip_faers --year 2026 --quarter 1
 python -m src.ingestion.unzip_faers --year 2026 --quarter 2
 ```
 

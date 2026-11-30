@@ -57,7 +57,7 @@ metrics as (
         reaction_key,
         a, b, c, d,
         n_drug, n_reaction, n_total,
-        (a::double / n_drug) / nullif(c::double / (c + d), 0)          as prr,
+        (a::double / n_drug) / nullif(c::double / nullif((c + d), 0), 0)          as prr,
         (a::double * d) / nullif(b::double * c, 0)                     as ror,
         (n_total::double * pow((a::double * d) - (b::double * c), 2))
             / nullif((a + b)::double * (c + d) * (a + c) * (b + d), 0) as chi2

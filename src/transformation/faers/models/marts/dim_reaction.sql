@@ -1,4 +1,4 @@
-select distinct
+select
     reaction_key,
     min(pt) as pt
 from

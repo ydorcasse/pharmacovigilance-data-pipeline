@@ -1,4 +1,4 @@
-select distinct
+select
     drug_key,
     min(drugname) as drugname
 from
